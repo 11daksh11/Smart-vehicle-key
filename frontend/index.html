@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Vehicle Key System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-car"></i>
+                <h1>Smart Vehicle Key</h1>
+            </div>
+            <div class="wallet-info" id="walletInfo">
+                <button id="connectWallet" class="btn btn-primary">
+                    <i class="fas fa-wallet"></i>
+                    Connect Wallet
+                </button>
+            </div>
+        </header>
+
+        <main class="main">
+            <div class="vehicle-status" id="vehicleStatus">
+                <div class="status-card">
+                    <div class="status-indicator" id="statusIndicator">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h2 id="statusText">Vehicle Locked</h2>
+                    <p id="statusDescription">Connect your wallet to control the vehicle</p>
+                </div>
+            </div>
+
+            <div class="controls" id="controls" style="display: none;">
+                <div class="control-grid">
+                    <button id="unlockBtn" class="control-btn unlock">
+                        <i class="fas fa-unlock"></i>
+                        <span>Unlock</span>
+                    </button>
+                    <button id="lockBtn" class="control-btn lock" disabled>
+                        <i class="fas fa-lock"></i>
+                        <span>Lock</span>
+                    </button>
+                    <button id="startBtn" class="control-btn start" disabled>
+                        <i class="fas fa-play"></i>
+                        <span>Start</span>
+                    </button>
+                    <button id="stopBtn" class="control-btn stop" disabled>
+                        <i class="fas fa-stop"></i>
+                        <span>Stop</span>
+                    </button>
+                    <button id="emergencyBtn" class="control-btn emergency" disabled>
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span>Emergency Stop</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="authorization-panel" id="authPanel" style="display: none;">
+                <h3>Authorization Management</h3>
+                <div class="auth-form">
+                    <input type="text" id="userAddress" placeholder="User Address (0x...)" class="input">
+                    <select id="userRole" class="select">
+                        <option value="1">Primary Driver</option>
+                        <option value="2">Secondary Driver</option>
+                        <option value="3">Temporary Driver</option>
+                    </select>
+                    <input type="number" id="duration" placeholder="Duration (seconds, 0 for permanent)" class="input" value="0">
+                    <div class="auth-buttons">
+                        <button id="authorizeBtn" class="btn btn-success">
+                            <i class="fas fa-plus"></i>
+                            Authorize User
+                        </button>
+                        <button id="revokeBtn" class="btn btn-danger">
+                            <i class="fas fa-minus"></i>
+                            Revoke User
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-panel">
+                <div class="info-card">
+                    <h3>Vehicle Information</h3>
+                    <div class="info-item">
+                        <span>Contract Address:</span>
+                        <span id="contractAddress">Not connected</span>
+                    </div>
+                    <div class="info-item">
+                        <span>Network:</span>
+                        <span id="networkInfo">Not connected</span>
+                    </div>
+                    <div class="info-item">
+                        <span>Your Role:</span>
+                        <span id="userRole">Not connected</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <div id="notification" class="notification"></div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js"></script>
+    <script src="contract-abi.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
