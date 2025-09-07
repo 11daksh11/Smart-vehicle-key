@@ -7,10 +7,18 @@
     "compile": "hardhat compile",
     "test": "hardhat test",
     "deploy:mumbai": "hardhat run scripts/deploy.js --network mumbai",
+    "deploy:polygon": "hardhat run scripts/deploy.js --network polygon",
+    "deploy:sepolia": "hardhat run scripts/deploy.js --network sepolia",
+    "deploy:goerli": "hardhat run scripts/deploy.js --network goerli",
     "deploy:local": "hardhat run scripts/deploy.js --network localhost",
+    "deploy:testnet": "node scripts/deploy-testnet.js",
     "node": "hardhat node",
     "serve": "node serve.js",
-    "setup": "node scripts/setup.js"
+    "setup": "node scripts/setup.js",
+    "setup:testnet": "node scripts/setup-testnet.js",
+    "verify:mumbai": "hardhat verify --network mumbai",
+    "verify:polygon": "hardhat verify --network polygon",
+    "verify:sepolia": "hardhat verify --network sepolia"
   },
   "keywords": [
     "blockchain",

@@ -34,13 +34,17 @@ class VehicleKeyApp {
     }
     
     async init() {
+        console.log('Initializing app...');
         this.setupEventListeners();
+        console.log('Event listeners set up');
         this.updateUI();
         
         // Check if MetaMask is installed
         if (typeof window.ethereum !== 'undefined') {
+            console.log('MetaMask detected');
             this.showNotification('MetaMask detected! Click "Connect Wallet" to get started.', 'info');
         } else {
+            console.log('MetaMask not detected');
             this.showNotification('Please install MetaMask to use this application.', 'error');
         }
     }
@@ -80,13 +84,21 @@ class VehicleKeyApp {
     
     async connectWallet() {
         try {
+            console.log('Connect wallet clicked');
             if (typeof window.ethereum === 'undefined') {
+                console.log('MetaMask not detected');
                 this.showNotification('Please install MetaMask!', 'error');
                 return;
             }
             
+            // Check current chain ID first
+            const chainId = await window.ethereum.request({ method: 'eth_chainId' });
+            console.log('Current chain ID from MetaMask:', chainId, 'Expected: 0x539 (1337)');
+            
+            console.log('MetaMask detected, requesting accounts...');
             // Request account access
             const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+            console.log('Accounts received:', accounts);
             this.userAddress = accounts[0];
             
             // Create provider and signer
@@ -95,15 +107,37 @@ class VehicleKeyApp {
             
             // Get network info
             const network = await this.provider.getNetwork();
+            console.log('Detected network:', network);
+            console.log('Chain ID:', network.chainId);
             document.getElementById('networkInfo').textContent = `Chain ID: ${network.chainId}`;
+            
+            // Check if we're on the correct network
+            if (network.chainId !== 1337) {
+                console.error('Wrong network! Expected Chain ID 1337, got:', network.chainId);
+                console.log('Current network object:', network);
+                this.showNotification('Please switch to Hardhat Local network (Chain ID: 1337)', 'error');
+                
+                // Try to request network switch
+                try {
+                    await window.ethereum.request({
+                        method: 'wallet_switchEthereumChain',
+                        params: [{ chainId: '0x539' }], // 1337 in hex
+                    });
+                } catch (switchError) {
+                    console.log('Network switch failed:', switchError);
+                }
+                return;
+            }
             
             // For demo purposes, use a placeholder contract address
             // In production, this should be your deployed contract address
             this.contractAddress = '0x5FbDB2315678afecb367f032d93F642f64180aa3'; // Local deployment address
+            console.log('Using contract address:', this.contractAddress);
             document.getElementById('contractAddress').textContent = this.contractAddress;
             
             // Create contract instance
             this.contract = new ethers.Contract(this.contractAddress, this.contractABI, this.signer);
+            console.log('Contract instance created:', this.contract);
             
             this.showNotification('Wallet connected successfully!', 'success');
             this.updateUI();
@@ -131,6 +165,9 @@ class VehicleKeyApp {
         try {
             // First check if user is the owner
             console.log('Checking owner...');
+            console.log('Contract address:', this.contractAddress);
+            console.log('User address:', this.userAddress);
+            console.log('Contract instance:', this.contract);
             const owner = await this.contract.owner();
             console.log('Owner result:', owner, 'Type:', typeof owner);
             const ownerAddress = typeof owner === 'string' ? owner : owner.toString();
